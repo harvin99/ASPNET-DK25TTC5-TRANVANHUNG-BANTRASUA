@@ -1,0 +1,60 @@
+﻿@using WebTraSua.Models;
+@using PagedList.Mvc;
+@model PagedList.IPagedList<DonDatHang>
+@{
+    ViewBag.Title = "Quản Lý Đơn Hàng";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    var trangThai = new SelectList(new[]
+    {
+        new { Ma = "chuagiao", Ten = "Chưa giao" },
+        new { Ma = "dagiao", Ten = "Đã giao" },
+        new { Ma = "chuathanhtoan", Ten = "Chưa thanh toán" },
+        new { Ma = "dathanhtoan", Ten = "Đã thanh toán" }
+    }, "Ma", "Ten", (string)ViewBag.TrangThai);
+}
+<h2>Đơn Đặt Hàng</h2>
+<form class="loc" action="@Url.Action("DonHang")" method="get">
+    <input class="form-control" type="search" name="tuKhoa" value="@ViewBag.TuKhoa" placeholder="Mã đơn, tên hoặc điện thoại" aria-label="Từ khoá" />
+    @Html.DropDownList("trangThai", trangThai, "Tất cả trạng thái", new { @class = "form-control" })
+    <button class="btn btn-default" type="submit">Lọc</button>
+</form>
+@if (Model.TotalItemCount == 0)
+{
+    <div>Không có đơn hàng phù hợp.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table">
+            <tr>
+                <th>Mã đơn</th>
+                <th>Khách hàng</th>
+                <th>Điện thoại</th>
+                <th>Ngày đặt</th>
+                <th>Ngày giao</th>
+                <th>Tổng tiền</th>
+                <th>Thanh toán</th>
+                <th>Giao hàng</th>
+                <th></th>
+            </tr>
+            @foreach (var dh in Model)
+            {
+                <tr>
+                    <td>@dh.MaDonHang</td>
+                    <td>@(dh.KhachHang == null ? "" : dh.KhachHang.HoTen)</td>
+                    <td>@(dh.KhachHang == null ? "" : dh.KhachHang.DienThoai_KH)</td>
+                    <td>@String.Format("{0:dd/MM/yyyy HH:mm}", dh.NgayDat)</td>
+                    <td>@String.Format("{0:dd/MM/yyyy}", dh.NgayGiao)</td>
+                    <td>@TienTe.Tien(dh.ChiTietDonHangs.Sum(n => n.SlMua * n.DonGia))</td>
+                    <td>@(dh.DaThanhToan == true ? "Đã thanh toán" : "Chưa thanh toán")</td>
+                    <td>@(dh.TinhTrangGiaoHang == true ? "Đã giao" : "Chưa giao")</td>
+                    <td>@Html.ActionLink("Xử lý", "ChiTietDonHang", new { id = dh.MaDonHang })</td>
+                </tr>
+            }
+        </table>
+    </div>
+    <div class="MenuTrang">
+        @Html.PagedListPager(Model, page => Url.Action("DonHang", new { trangThai = ViewBag.TrangThai, tuKhoa = ViewBag.TuKhoa, page = page }))
+        <p>@Model.TotalItemCount đơn hàng</p>
+    </div>
+}

@@ -1,0 +1,29 @@
+﻿@{
+    ViewBag.Title = "Thông Tin Cửa Hàng";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+<h2>Thông Tin Cửa Hàng</h2>
+@using (Html.BeginForm("CuaHang", "Admin", FormMethod.Post, new { @enctype = "multipart/form-data", @class = "form-horizontal" }))
+{
+    @Html.AntiForgeryToken()
+    <div class="form-group">
+        <label class="control-label col-md-2" for="soDienThoai">Số điện thoại</label>
+        <div class="col-md-10">
+            <input class="form-control" type="tel" id="soDienThoai" name="soDienThoai" value="@ViewBag.SoDienThoai" required pattern="[0-9]{9,13}" title="9 đến 13 chữ số" />
+            @Html.ValidationMessage("soDienThoai", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-md-2" for="fileUpload_logo">Logo</label>
+        <div class="col-md-10">
+            <input type="file" id="fileUpload_logo" name="fileUpload_logo" accept=".jpg,.jpeg,.png,.gif" />
+            <img src="@Url.Content("~/images/" + WebTraSua.Models.CuaHang.Logo())" alt="Logo hiện tại" height="56" /> (Logo hiện tại, để trống nếu không đổi)
+            @Html.ValidationMessage("fileUpload_logo", new { @class = "text-danger" })
+        </div>
+    </div>
+    <div class="form-group">
+        <div class="col-md-offset-2 col-md-10">
+            <input type="submit" value="Lưu lại" class="btn btn-default" />
+        </div>
+    </div>
+}

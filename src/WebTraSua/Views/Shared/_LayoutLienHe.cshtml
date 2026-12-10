@@ -1,7 +1,10 @@
 ﻿
 @using WebTraSua.Models;
+@{
+    string sdtCuaHang = CuaHang.SoDienThoai();
+}
 <!DOCTYPE HTML>
-<html>
+<html lang="vi">
 <head>
 
     <title>Trà Mây</title>
@@ -57,7 +60,7 @@
 <body>
     <div class="header-top">
         <div class="wrap">
-            <div><a href="@Url.Action("Index","WebTraSua")"><img src="~/images/Logo_Webtrasua.png" title="Trang Chủ" height="50" width="600" /></a><span style="font-size:20px;font-style:italic">Chào @Session["HoTen"]</span>@{Html.RenderAction("GioHangPartial", "GioHang");}</div>
+            <div><a href="@Url.Action("Index","WebTraSua")"><img src="@Url.Content("~/images/" + WebTraSua.Models.CuaHang.Logo())" alt="Trà Mây" title="Trang Chủ" height="56" /></a>@Html.Partial("_OTimKiem")@if (Session["HoTen"] != null){<span>Chào @Session["HoTen"]</span>}@{Html.RenderAction("GioHangPartial", "GioHang");}</div>
             <div style="font-size:20px"> </div>
             <div class="clear"></div>
         </div>
@@ -137,8 +140,7 @@
                         </div>
                     </div>
                 </li>
-                <li style="float:right"><a class="color10" href="@Url.Action("DangNhap", "NguoiDung")">Đăng Nhập</a></li>
-                <li style="float:right"><a class="color8" href="@Url.Action("LienHe", "WebTraSua")">Liên Hệ</a></li>
+                @Html.Partial("_MenuPhai")
             </ul>
             <div class="clear"></div>
         </div>
@@ -146,13 +148,13 @@
     <div class="index-banner">
 
         <script src="~/Scripts/jquery.wmuSlider.js"></script>
-        <script type="text/javascript" src="~/Scripts/modernizr.custom.min.js"></script>
         <script>
             $('.example1').wmuSlider();
         </script>
     </div>
     <div class="main">
         <div>
+            @Html.Partial("_ThongBao")
             @RenderBody()
         </div>
     </div>
@@ -233,7 +235,7 @@
     </script>
     <div id="fb-root"></div>
     <div id="cfacebook">
-        <a href="javascript:;" class="chat_fb" onClick="return:false;"><i class="fa fa-facebook-square"></i>Chat với Trà Mây</a>
+        <a href="javascript:;" class="chat_fb" ><i class="fa fa-facebook-square"></i>Chat với Trà Mây</a>
         <div class="fchat">
             <div style="width:250px;" class="fb-page"
                  data-href="https://www.facebook.com/tiemtramay"
@@ -274,7 +276,7 @@
             }
         }
     </style>
-    <a href="tel:0364777144" title="Gọi 0364777144" onclick="_gaq.push(['_trackEvent', 'Contact', 'Call Now Button', 'Phone']);" id="floating-phone">
+    <a href="tel:@sdtCuaHang" title="Gọi @sdtCuaHang" id="floating-phone">
         <i class="uk-icon-phone"></i>
     </a>
     <!--/gọi dt-->

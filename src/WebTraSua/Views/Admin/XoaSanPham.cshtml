@@ -1,6 +1,6 @@
 ﻿@model WebTraSua.Models.ChiTietSanPham
 @{
-    ViewBag.Title = "XoaSanPham";
+    ViewBag.Title = "Xóa Sản Phẩm";
     Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
 }
 <br /><br />
@@ -47,18 +47,11 @@
         <dd>
             <img src="@Url.Content("~/images/" + Model.AnhBia)" width="120" />
         </dd>
-        <dt>Ảnh_1:</dt>
-        <dd>
-            <img src="@Url.Content("~/images/" + Model.Anh_1)" width="120" />
-        </dd>
-        <dt>Ảnh_2</dt>
-        <dd>
-            <img src="@Url.Content("~/images/" + Model.Anh_2)" width="120" />
-        </dd>
-        <dt>Ảnh_3</dt>
-        <dd>
-            <img src="@Url.Content("~/images/" + Model.Anh_3)" width="120" />
-        </dd>
+        @foreach (string anh in new[] { Model.Anh_1, Model.Anh_2, Model.Anh_3 }.Where(n => !String.IsNullOrEmpty(n)))
+        {
+            <dt>Ảnh phụ:</dt>
+            <dd><img src="@Url.Content("~/images/" + anh)" alt="" width="120" /></dd>
+        }
     </dl>
     @using (Html.BeginForm())
     {

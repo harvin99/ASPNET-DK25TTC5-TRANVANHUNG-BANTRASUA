@@ -1,0 +1,45 @@
+﻿@using WebTraSua.Models;
+@model List<PhanLoaiSanPham>
+@{
+    ViewBag.Title = "Quản Lý Phân Loại";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+<h2>Thông Tin Phân Loại</h2>
+@using (Html.BeginForm("LuuPhanLoai", "Admin", FormMethod.Post, new { @class = "loc" }))
+{
+    @Html.AntiForgeryToken()
+    <input class="form-control" type="text" name="loai" required maxlength="30" placeholder="Tên phân loại mới" aria-label="Tên phân loại mới" />
+    <button class="btn btn-default" type="submit">Thêm</button>
+}
+<table class="table">
+    <tr>
+        <th>Mã phân loại</th>
+        <th>Tên phân loại</th>
+        <th>Số sản phẩm</th>
+        <th></th>
+    </tr>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.MaLoai</td>
+            <td>
+                @using (Html.BeginForm("LuuPhanLoai", "Admin", FormMethod.Post, new { @class = "loc" }))
+                {
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="maLoai" value="@item.MaLoai" />
+                    <input class="form-control" type="text" name="loai" value="@item.Loai" required maxlength="30" aria-label="Tên phân loại" />
+                    <button class="btn btn-default" type="submit">Lưu</button>
+                }
+            </td>
+            <td>@item.ChiTietSanPhams.Count</td>
+            <td>
+                @using (Html.BeginForm("XoaPhanLoai", "Admin", FormMethod.Post, new { @class = "loc", onsubmit = "return confirm('Xoá phân loại này?')" }))
+                {
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="maLoai" value="@item.MaLoai" />
+                    <button class="btn btn-default" type="submit">Xóa</button>
+                }
+            </td>
+        </tr>
+    }
+</table>

@@ -1,0 +1,68 @@
+﻿@model WebTraSua.Models.ChiTietSanPham
+@* Các ô nhập dùng chung cho trang thêm và sửa sản phẩm *@
+@helper Anh(string nhan, string ten, string anhHienTai)
+{
+    <div class="form-group">
+        <label class="control-label col-md-2" for="@ten">@nhan</label>
+        <div class="col-md-10">
+            <input type="file" id="@ten" name="@ten" accept=".jpg,.jpeg,.png,.gif" />
+            @if (!String.IsNullOrEmpty(anhHienTai))
+            {
+                <img src="@Url.Content("~/images/" + anhHienTai)" alt="" width="90" /> <text>(Ảnh hiện tại, để trống nếu không đổi)</text>
+            }
+            @Html.ValidationMessage(ten, new { @class = "text-danger" })
+        </div>
+    </div>
+}
+<div class="form-group">
+    <label class="control-label col-md-2" for="TenSP">Tên sản phẩm</label>
+    <div class="col-md-10">
+        <input class="form-control" type="text" id="TenSP" name="TenSP" value="@Model.TenSP" required maxlength="50" />
+        @Html.ValidationMessage("TenSP", new { @class = "text-danger" })
+    </div>
+</div>
+<div class="form-group">
+    <label class="control-label col-md-2" for="NguyenLieu">Nguyên liệu</label>
+    <div class="col-md-10">
+        <input class="form-control" type="text" id="NguyenLieu" name="NguyenLieu" value="@Model.NguyenLieu" maxlength="30" />
+        @Html.ValidationMessage("NguyenLieu", new { @class = "text-danger" })
+    </div>
+</div>
+<div class="form-group">
+    <label class="control-label col-md-2" for="GiaBan">Giá bán (VNĐ)</label>
+    <div class="col-md-10">
+        <input class="form-control" type="number" id="GiaBan" name="GiaBan" value="@(Model.GiaBan.HasValue ? Model.GiaBan.Value.ToString("0") : "")" required min="1" step="1" />
+        @Html.ValidationMessage("GiaBan", new { @class = "text-danger" })
+    </div>
+</div>
+<div class="form-group">
+    <label class="control-label col-md-2" for="MoTa">Mô tả</label>
+    <div class="col-md-10">
+        <textarea class="form-control" id="MoTa" name="MoTa" rows="4">@Model.MoTa</textarea>
+    </div>
+</div>
+<div class="form-group">
+    <label class="control-label col-md-2" for="SlTon">Số lượng tồn</label>
+    <div class="col-md-10">
+        <input class="form-control" type="number" id="SlTon" name="SlTon" value="@Model.SlTon" required min="0" step="1" />
+        @Html.ValidationMessage("SlTon", new { @class = "text-danger" })
+    </div>
+</div>
+<div class="form-group">
+    <label class="control-label col-md-2" for="MaTheLoai">Thể loại</label>
+    <div class="col-md-10">
+        @Html.DropDownList("MaTheLoai", null, new { @class = "form-control" })
+        @Html.ValidationMessage("MaTheLoai", new { @class = "text-danger" })
+    </div>
+</div>
+<div class="form-group">
+    <label class="control-label col-md-2" for="MaLoai">Phân loại</label>
+    <div class="col-md-10">
+        @Html.DropDownList("MaLoai", null, new { @class = "form-control" })
+        @Html.ValidationMessage("MaLoai", new { @class = "text-danger" })
+    </div>
+</div>
+@Anh("Ảnh bìa", "fileUpload", Model.AnhBia)
+@Anh("Ảnh 1", "fileUpload_1", Model.Anh_1)
+@Anh("Ảnh 2", "fileUpload_2", Model.Anh_2)
+@Anh("Ảnh 3", "fileUpload_3", Model.Anh_3)

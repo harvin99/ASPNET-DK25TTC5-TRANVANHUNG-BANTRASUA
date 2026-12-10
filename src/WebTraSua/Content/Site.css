@@ -79,3 +79,23 @@ body .MenuTrang .pagination > li > a:hover { background: var(--surface-2); color
 body .MenuTrang .pagination > .active > a, body .MenuTrang .pagination > .active > a:hover { background: var(--ink); color: #fff; border: 0; }
 body .MenuTrang p { font-size: 15px !important; color: var(--muted); margin: 0; }
 body .body-content .content-bottom img { width: 200px; height: auto; mix-blend-mode: multiply; margin-right: 24px; }
+
+/* ---------- Đơn hàng, thống kê, thông báo ---------- */
+body .navbar-inverse .navbar-brand img { filter: brightness(0) invert(1); }
+body .body-content h3 { font-size: 20px; font-weight: 600; margin: 32px 0 12px; }
+.loc { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 20px; }
+.loc label { font-weight: 500; display: flex; align-items: center; gap: 8px; margin: 0; }
+.loc .form-control { width: auto; }
+.loc input[type="search"].form-control { width: 280px; }
+body .loc .btn-default, body .table .loc .btn-default { margin-bottom: 0; }
+body .table .loc { margin: 0; flex-wrap: nowrap; }
+.so-lieu { display: flex; flex-wrap: wrap; gap: 24px 56px; padding: 20px 0 8px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 16px 0 24px; }
+.so-lieu b { display: block; font-size: 28px; font-weight: 600; letter-spacing: -0.03em; }
+.so-lieu span { color: var(--muted); }
+.so-lieu > div { margin-bottom: 12px; }
+.bang-thongke td:last-child { width: 40%; }
+.bang-thongke .cot { height: 14px; min-width: 2px; background: var(--accent); border-radius: 0 7px 7px 0; }
+.thongbao { padding: 12px 18px; margin: 16px 0; border-radius: 12px; }
+.thongbao-tot { background: var(--surface-2); color: var(--ink); }
+.thongbao-loi { background: #f8e4df; color: #8f2a19; }
+textarea.form-control { height: auto !important; max-width: 560px; }

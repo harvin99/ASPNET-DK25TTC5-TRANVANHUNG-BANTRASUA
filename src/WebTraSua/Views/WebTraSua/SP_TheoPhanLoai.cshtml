@@ -1,52 +1,21 @@
-﻿
-@using WebTraSua.Models;
+﻿@using WebTraSua.Models;
 @using PagedList.Mvc;
-@model PagedList.PagedList<ChiTietSanPham>
+@model PagedList.IPagedList<ChiTietSanPham>
 @{
-    ViewBag.Title = "Phân Loại";
+    ViewBag.Title = ViewBag.TenNhom;
     Layout = "~/Views/Shared/_LayoutUser.cshtml";
 }
-<div class="wrap">
-    @foreach (var sp in Model)
-    {
-        <div class="box1">
-            <div class="col_1_of_3 span_1_of_3">
-                <a href=" @Url.Action("ChiTietSanPham", "WebTraSua", new { id = sp.MaSP }) ">
-                    <div class="view view-fifth">
-                        <div class="top_box">
-                            <p class="m_1" style="font-style:oblique">@sp.TenSP</p>
-                            <div class="grid_img">
-                                <div class="css3"><img src="~/images/@sp.AnhBia " width="300" height="370" /></div>
-                                <div class="mask">
-                                    <div class="info">Chi Tiết</div>
-                                </div>
-                            </div>
-                            <div class="price">@WebTraSua.Models.TienTe.VND(sp.GiaBan)</div>
-                        </div>
-                    </div>
-                    <div class="clear"></div>
-                </a>
-            </div>
+@Html.Partial("_DanhSachMon", Model)
+@if (Model.TotalItemCount == 0)
+{
+    <p class="wrap ketqua-timkiem">Chưa có món nào trong nhóm này.</p>
+}
+else
+{
+    <div class="col_2_of_footer-top span_1_of_footer-top">
+        <div class="MenuTrang">
+            @Html.PagedListPager(Model, page => Url.Action("SP_TheoPhanLoai", new { id = ViewBag.MaNhom, page = page }))
+            <p>Trang @Model.PageNumber/@Model.PageCount</p>
         </div>
-    }
-</div>
-@*Tạo liên kết các trang *@
-<br />
-<div class="col_2_of_footer-top span_1_of_footer-top" style="margin-left:100px">
-    <div class="MenuTrang">
-        @Html.PagedListPager(Model, page => Url.Action("Index", new { page = page }))
-        <p style="font-size:20px">Trang @(Model.PageCount < Model.PageNumber ? 0 : Model.PageNumber)/@Model.PageCount</p>
     </div>
-
-    <style>
-        .MenuTrang li {
-            float: left;
-            padding: 8px 16px;
-            text-decoration: none;
-            transition: background-color .3s;
-            border: 0.5px solid;
-            font-size: 18px;
-        }
-    </style>
-</div>
-<br /><br /><br /><br /><br /><br />
+}

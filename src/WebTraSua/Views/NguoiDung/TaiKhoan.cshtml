@@ -1,0 +1,13 @@
+﻿@model WebTraSua.Models.KhachHang
+@{
+    ViewBag.Title = "Tài Khoản";
+    Layout = "~/Views/Shared/_LayoutUser.cshtml";
+}
+<h2>Tài khoản @Model.TaiKhoan</h2>
+@using (Html.BeginForm("TaiKhoan", "NguoiDung", FormMethod.Post, new { @class = "bieumau" }))
+{
+    @Html.AntiForgeryToken()
+    @Html.Partial("_ThongTinKhach", Model)
+    <button type="submit">Lưu thông tin</button>
+    <p>@Html.ActionLink("Đổi mật khẩu", "DoiMatKhau")</p>
+}

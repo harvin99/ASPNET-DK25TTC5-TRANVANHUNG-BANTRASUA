@@ -1,16 +1,14 @@
 ﻿<!DOCTYPE html>
-<html>
+<html lang="vi">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@ViewBag.Title</title>
+    <title>@ViewBag.Title - Quản trị Trà Mây</title>
     @Styles.Render("~/Content/css")
     @Scripts.Render("~/bundles/modernizr")
     <link rel="stylesheet" href="~/Content/bootstrap.min.css">
     <script src="~/Scripts/jquery-1.10.2.min.js"></script>
     <script src="~/Scripts/bootstrap.min.js"></script>
-    <script src="~/tinymce/js/tinymce/tinymce.min.js"></script>
-    <script>tinymce.init({ selector: 'textarea' });</script>
 </head>
 <body>
     <nav class="navbar navbar-inverse navbar-fixed-top">
@@ -26,20 +24,26 @@
             <div class="navbar-collapse collapse">
                 <ul class="nav navbar-nav " style="margin-top:12px;margin-left:15px;font-size:20px;color:antiquewhite">
 
+                    <li><a href="@Url.Action("Index", "Admin")">Tổng Quan</a></li>
+                    <li><a href="@Url.Action("DonHang", "Admin")">Đơn Hàng</a></li>
                     <li class="dropdown">
                         <a class="dropdown-toggle" data-toggle="dropdown" href="#">Quản Lý <span class="caret"></span></a>
                         <ul class="dropdown-menu">
-                            <li><a href="@Url.Action("SanPham","Admin")">Chi Tiết Sản Phẩm</a></li>
-                            <li><a href="@Url.Action("TheLoaiSanPham","Admin")">Thể Loại Sản Phẩm</a></li>
+                            <li><a href="@Url.Action("SanPham", "Admin")">Sản Phẩm</a></li>
+                            <li><a href="@Url.Action("TheLoaiSanPham", "Admin")">Thể Loại</a></li>
+                            <li><a href="@Url.Action("PhanLoaiSanPham", "Admin")">Phân Loại</a></li>
+                            <li><a href="@Url.Action("CuaHang", "Admin")">Thông Tin Cửa Hàng</a></li>
                         </ul>
                     </li>
-                    <li style="margin-top:10px;text-align:right">Chào Admin @Session["Ten_Admin"] !     /<span style="font-size:15px;font-style:italic"><a href="@Url.Action("Login", "Admin")">Đăng Xuất</a></span></li>
+                    <li><a href="@Url.Action("ThongKe", "Admin")">Thống Kê</a></li>
+                    <li style="margin-top:10px;text-align:right">Chào @Session["Ten_Admin"] / <span><a href="@Url.Action("DangXuat", "Admin")">Đăng Xuất</a></span></li>
                 </ul>
             </div>
 
         </div>
     </nav>
     <div class="container body-content" style="margin-top:12px">
+        @Html.Partial("_ThongBao")
         @RenderBody()
     </div>
 </body>

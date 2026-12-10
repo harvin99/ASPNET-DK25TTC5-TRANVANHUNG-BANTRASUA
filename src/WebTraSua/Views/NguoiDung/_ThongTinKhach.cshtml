@@ -1,0 +1,17 @@
+﻿@model WebTraSua.Models.KhachHang
+<label>
+    Họ tên <input type="text" name="HoTen" value="@Model.HoTen" required maxlength="50" autocomplete="name" />
+    @Html.ValidationMessage("HoTen", new { @class = "loi" })
+</label>
+<label>
+    Email <input type="email" name="Email" value="@Model.Email" required maxlength="50" autocomplete="email" />
+    @Html.ValidationMessage("Email", new { @class = "loi" })
+</label>
+<label>
+    Địa chỉ giao hàng <input type="text" name="DiaChi_KH" value="@Model.DiaChi_KH" required maxlength="70" autocomplete="street-address" />
+    @Html.ValidationMessage("DiaChi_KH", new { @class = "loi" })
+</label>
+<label>
+    Điện thoại <input type="tel" name="DienThoai_KH" value="@Model.DienThoai_KH" required pattern="[0-9]{9,13}" title="9 đến 13 chữ số" autocomplete="tel" />
+    @Html.ValidationMessage("DienThoai_KH", new { @class = "loi" })
+</label>

@@ -1,0 +1,12 @@
+﻿@* Phần bên phải của thanh menu: tài khoản, liên hệ *@
+@if (Session["TaiKhoan"] == null)
+{
+    <li style="float:right"><a class="color10" href="@Url.Action("DangNhap", "NguoiDung")">Đăng Nhập</a></li>
+}
+else
+{
+    <li style="float:right"><a class="color10" href="@Url.Action("DangXuat", "NguoiDung")">Đăng Xuất</a></li>
+    <li class="menu-taikhoan"><a href="@Url.Action("DonHang", "NguoiDung")">Đơn Hàng</a></li>
+    <li class="menu-taikhoan"><a href="@Url.Action("TaiKhoan", "NguoiDung")">Tài Khoản</a></li>
+}
+<li style="float:right"><a class="color8" href="@Url.Action("LienHe", "WebTraSua")">Liên Hệ</a></li>

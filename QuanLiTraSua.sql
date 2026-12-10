@@ -1,4 +1,4 @@
-/* ============================================================
+﻿/* ============================================================
    CƠ SỞ DỮ LIỆU: QuanLiTraSua
    Website Bán Trà Sữa (Trà Mây) - ASP.NET MVC 5
    Tác giả : Trần Văn Hưng - Lớp DK25TTC5
@@ -83,7 +83,7 @@ GO
 /* ---------- Quản trị & cấu hình cửa hàng ---------- */
 CREATE TABLE dbo.Admin (
     User_Admin  VARCHAR(30) NOT NULL PRIMARY KEY,
-    Pass_Admin  VARCHAR(30) NOT NULL,
+    Pass_Admin  VARCHAR(100) NOT NULL,   -- chuỗi băm PBKDF2, không lưu mật khẩu dạng thô
     HoTen_Admin NVARCHAR(50) NULL
 );
 GO
@@ -121,7 +121,9 @@ CREATE TABLE dbo.ChiTietSanPham (
     CONSTRAINT FK_ChiTietSanPham_TheLoaiSanPham FOREIGN KEY (MaTheLoai)
         REFERENCES dbo.TheLoaiSanPham(MaTheLoai),
     CONSTRAINT FK_ChiTietSanPham_PhanLoaiSanPham FOREIGN KEY (MaLoai)
-        REFERENCES dbo.PhanLoaiSanPham(MaLoai)
+        REFERENCES dbo.PhanLoaiSanPham(MaLoai),
+    CONSTRAINT CK_ChiTietSanPham_GiaBan CHECK (GiaBan >= 0),
+    CONSTRAINT CK_ChiTietSanPham_SlTon CHECK (SlTon >= 0)
 );
 GO
 
@@ -129,8 +131,8 @@ GO
 CREATE TABLE dbo.KhachHang (
     MaKH INT IDENTITY(1,1) NOT NULL PRIMARY KEY,
     HoTen NVARCHAR(50) NULL,
-    TaiKhoan VARCHAR(50) NULL,
-    MatKhau VARCHAR(50) NULL,
+    TaiKhoan VARCHAR(50) NOT NULL CONSTRAINT UQ_KhachHang_TaiKhoan UNIQUE,
+    MatKhau VARCHAR(100) NOT NULL,   -- chuỗi băm PBKDF2, không lưu mật khẩu dạng thô
     Email VARCHAR(50) NULL,
     DiaChi_KH NVARCHAR(70) NULL,
     DienThoai_KH VARCHAR(13) NULL
@@ -153,7 +155,8 @@ CREATE TABLE dbo.ChiTietDonHang (
     DonGia DECIMAL(18,3) NULL,
     CONSTRAINT PK_ChiTietDonHang PRIMARY KEY (MaDonHang, MaSP),
     CONSTRAINT FK_ChiTietDonHang_DonDatHang FOREIGN KEY (MaDonHang) REFERENCES dbo.DonDatHang(MaDonHang),
-    CONSTRAINT FK_ChiTietDonHang_ChiTietSanPham FOREIGN KEY (MaSP) REFERENCES dbo.ChiTietSanPham(MaSP)
+    CONSTRAINT FK_ChiTietDonHang_ChiTietSanPham FOREIGN KEY (MaSP) REFERENCES dbo.ChiTietSanPham(MaSP),
+    CONSTRAINT CK_ChiTietDonHang_SlMua CHECK (SlMua > 0)
 );
 GO
 
@@ -161,9 +164,9 @@ GO
    DỮ LIỆU MẪU (thông tin của cửa hàng Trà Mây / Trần Văn Hưng)
    ============================================================ */
 
--- Tài khoản quản trị (đăng nhập trang Admin)
+-- Tài khoản quản trị: admin / admin123 (mật khẩu đã băm)
 INSERT INTO dbo.Admin (User_Admin, Pass_Admin, HoTen_Admin)
-VALUES ('admin', 'admin123', N'Trần Văn Hưng');
+VALUES ('admin', 'AKsXpujhz/UtIuS8cAL1caOyG4kIGx7cYbEDiRwU91J1RXEF0Ys6XFYxtCu9pc4U1A==', N'Trần Văn Hưng');
 GO
 
 -- Cấu hình cửa hàng
@@ -203,10 +206,23 @@ INSERT INTO dbo.ChiTietSanPham (NgayCapNhat, TenSP, NguyenLieu, GiaBan, MoTa, An
 (GETDATE(), N'Hồng trà đác',                N'Hồng trà, hạt đác',   36000, N'Hồng trà thanh mát cùng hạt đác giòn ngọt.', '2f.png', 90, 2, 3);
 GO
 
--- Khách hàng mẫu (thông tin ẩn danh, không phải dữ liệu cá nhân thật)
+-- Khách hàng mẫu: khachhang / 123456 (mật khẩu đã băm, thông tin không phải dữ liệu cá nhân thật)
 INSERT INTO dbo.KhachHang (HoTen, TaiKhoan, MatKhau, Email, DiaChi_KH, DienThoai_KH)
-VALUES (N'Nguyễn Văn An', 'khachhang', '123456', 'khachhang@example.com',
+VALUES (N'Nguyễn Văn An', 'khachhang', 'AOZlP6Bgjx3HxeO8WXGQ/fLC9DzrZTftyyscmWt5MVBYhvqv0aWLDGogmNCQnot+BQ==', 'khachhang@example.com',
         N'TP. Hồ Chí Minh', '0900000000');
+GO
+
+-- Đơn hàng mẫu để xem trang quản lý đơn hàng và thống kê (ngày tính lùi từ ngày chạy script)
+INSERT INTO dbo.DonDatHang (DaThanhToan, TinhTrangGiaoHang, NgayDat, NgayGiao, MaKH) VALUES
+    (1, 1, DATEADD(DAY, -6, GETDATE()), DATEADD(DAY, -6, GETDATE()), 1),
+    (1, 1, DATEADD(DAY, -4, GETDATE()), DATEADD(DAY, -3, GETDATE()), 1),
+    (1, 0, DATEADD(DAY, -1, GETDATE()), GETDATE(), 1),
+    (0, 0, GETDATE(), DATEADD(DAY, 1, GETDATE()), 1);
+INSERT INTO dbo.ChiTietDonHang (MaDonHang, MaSP, SlMua, DonGia) VALUES
+    (1, 1, 3, 35000), (1, 9, 2, 40000),
+    (2, 1, 2, 35000), (2, 3, 1, 30000), (2, 7, 2, 42000),
+    (3, 6, 1, 40000), (3, 1, 1, 35000),
+    (4, 11, 2, 38000);
 GO
 
 PRINT N'>>> Da tao xong CSDL QuanLiTraSua va du lieu mau (Tra May).';

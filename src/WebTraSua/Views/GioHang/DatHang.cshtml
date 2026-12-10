@@ -21,7 +21,7 @@
     {
         <tr style="text-align:center; font-weight:bold;border:solid">
             <td style="border:solid"> @item.sTenSP</td>
-            <td border:solid><img src="~/images/@item.sAnhBia" width="100"></td>
+            <td style="border:solid"><img src="@Url.Content("~/images/" + item.sAnhBia)" alt="" width="100"></td>
             <td style="border:solid">@item.iSlMua</td>
             <td style="border:solid">@WebTraSua.Models.TienTe.Tien(item.dGiaBan)</td>
             <td style="border:solid">@WebTraSua.Models.TienTe.Tien(item.dThanhTien)</td>
@@ -45,7 +45,6 @@
 <table class="wrap" style="font-size:20px">
     @using (Html.BeginForm())
     {
-        @Html.ValidationSummary(true)
         <tr style="height:40px">
             <td style="text-align:center"> Họ Tên Khách Hàng: <span style="font-weight:bold">@kh.HoTen</span> </td>
         </tr>
@@ -56,10 +55,10 @@
             <td style="text-align:center"> Điện Thoại: <span style="font-weight:bold">@kh.DienThoai_KH</span></td>
         </tr>
         <tr style="height:40px">
-            <td style="text-align:center"> Ngày Đặt: <span style="font-weight:bold">@DateTime.Now.ToShortDateString()</span></td>
+            <td style="text-align:center"> Ngày Đặt: <span style="font-weight:bold">@DateTime.Now.ToString("dd'/'MM'/'yyyy")</span></td>
         </tr>
         <tr style="height:40px">
-            <td style="text-align:center"> Ngày Giao Hàng: <input required type="date" name="NgayGiao" style="height:35px;width:160px;font-size:18px" /></td>
+            <td style="text-align:center"> Ngày Giao Hàng: @Html.AntiForgeryToken()<input required type="date" name="NgayGiao" min="@DateTime.Today.ToString("yyyy-MM-dd")" value="@DateTime.Today.ToString("yyyy-MM-dd")" style="height:35px;width:160px;font-size:18px" /></td>
         </tr>
         <tr style="font-size:20px;text-align:center;height:100px">
             <td>
@@ -75,7 +74,4 @@
         </tr>
     }
 </table><br />
-<div class="wrap" style="text-align:center">
-    <p>Hoặc</p>
-    <a href="https://www.baokim.vn/payment/product/version11?business=hungtx1001%40gmail.com&id=&order_description=V%E1%BB%8B+ng%E1%BB%8Dt+%C4%91%E1%BA%AFng+b%C3%A9o+c%E1%BB%A7a+Chocolate+h%C3%B2a+quy%E1%BB%87n+v%E1%BB%9Bi+s%E1%BB%B1+m%C3%A1t+l%E1%BA%A1nh+c%E1%BB%A7a+%C4%90%C3%A1+xay&product_name=Chocolate+%C4%90%C3%A1+xay&product_price=35000&product_quantity=1&total_amount=35000&url_cancel=http%3A%2F%2Flocalhost%3A64335%2FGioHang%2FThanhToan_ThatBai&url_detail=http%3A%2F%2Flocalhost%3A64335%2FWebTraSua%2FChiTietSanPham%2F16&url_success=http%3A%2F%2Flocalhost%3A64335%2FGioHang%2FThanhToan_ThanhCong"><img src="~/image_slide/thanhtoanantoan-l.png" " alt="Thanh toán an toàn với Bảo Kim !" border="0" title="Thanh toán trực tuyến an toàn dùng tài khoản Ngân hàng (VietcomBank, TechcomBank, Đông Á, VietinBank, Quân Đội, VIB, SHB,... và thẻ Quốc tế (Visa, Master Card...) qua Cổng thanh toán trực tuyến BảoKim.vn" ></a>
-</div><br /><br /><br /><br />
+

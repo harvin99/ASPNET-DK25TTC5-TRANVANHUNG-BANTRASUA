@@ -1,0 +1,13 @@
+﻿@* Thông báo kết quả sau mỗi thao tác *@
+@if (TempData["ThongBao"] != null)
+{
+    <div class="thongbao thongbao-tot">@TempData["ThongBao"]</div>
+}
+@if (TempData["Loi"] != null)
+{
+    <div class="thongbao thongbao-loi">@TempData["Loi"]</div>
+}
+@if (ViewBag.Loi != null)
+{
+    <div class="thongbao thongbao-loi">@ViewBag.Loi</div>
+}

@@ -12,7 +12,7 @@
   khách hàng, đơn hàng, chi tiết đơn hàng, admin).
 - Viết script tạo CSDL `QuanLiTraSua.sql` và tạo dữ liệu mẫu.
 - Khởi tạo solution ASP.NET MVC 5, cấu hình `Web.config`, chuỗi kết nối.
-- Tạo repository GitHub, cấu trúc thư mục `src/`, `Progress_Report/`.
+- Tạo repository GitHub, cấu trúc thư mục `src/`, `progress-report/`.
 
 ## Kết quả
 - CSDL hoàn chỉnh, chạy được script tạo bảng + seed dữ liệu.

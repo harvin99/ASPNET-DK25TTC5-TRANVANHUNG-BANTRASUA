@@ -1,0 +1,34 @@
+﻿@using WebTraSua.Models;
+@model DonDatHang
+@{
+    ViewBag.Title = "Đơn Hàng " + Model.MaDonHang;
+    Layout = "~/Views/Shared/_LayoutUser.cshtml";
+}
+<h2>Đơn hàng số @Model.MaDonHang</h2>
+<p class="wrap ketqua-timkiem">
+    Đặt lúc @String.Format("{0:dd/MM/yyyy HH:mm}", Model.NgayDat), giao ngày @String.Format("{0:dd/MM/yyyy}", Model.NgayGiao).
+    @(Model.DaThanhToan == true ? "Đã thanh toán" : "Chưa thanh toán"), @(Model.TinhTrangGiaoHang == true ? "đã giao hàng" : "chưa giao hàng").
+</p>
+<table class="wrap">
+    <tr>
+        <td>Tên sản phẩm</td>
+        <td>Ảnh</td>
+        <td>Số lượng</td>
+        <td>Đơn giá</td>
+        <td>Thành tiền</td>
+    </tr>
+    @foreach (var ct in Model.ChiTietDonHangs)
+    {
+        <tr>
+            <td>@ct.ChiTietSanPham.TenSP</td>
+            <td><img src="@Url.Content("~/images/" + ct.ChiTietSanPham.AnhBia)" alt="" width="100" /></td>
+            <td>@ct.SlMua</td>
+            <td>@TienTe.Tien(ct.DonGia)</td>
+            <td>@TienTe.Tien(ct.SlMua * ct.DonGia)</td>
+        </tr>
+    }
+    <tr style="text-align:right">
+        <td colspan="5">Tổng tiền: @TienTe.VND(Model.ChiTietDonHangs.Sum(n => n.SlMua * n.DonGia))</td>
+    </tr>
+</table>
+<p class="wrap ketqua-timkiem">@Html.ActionLink("Về danh sách đơn hàng", "DonHang")</p>

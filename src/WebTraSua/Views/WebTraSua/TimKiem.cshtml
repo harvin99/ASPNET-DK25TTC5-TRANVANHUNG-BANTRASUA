@@ -1,0 +1,35 @@
+﻿@using WebTraSua.Models;
+@using PagedList.Mvc;
+@model PagedList.IPagedList<ChiTietSanPham>
+@{
+    ViewBag.Title = "Tìm Kiếm";
+    Layout = "~/Views/Shared/_LayoutUser.cshtml";
+}
+<h2>Tìm kiếm</h2>
+<form class="wrap loc-timkiem" action="@Url.Action("TimKiem")" method="get">
+    <label>Từ khoá <input type="search" name="tuKhoa" value="@ViewBag.TuKhoa" maxlength="50" /></label>
+    <label>Thể loại @Html.DropDownList("maTheLoai", (SelectList)ViewBag.DanhSachTheLoai, "Tất cả")</label>
+    <label>Giá từ <input type="number" name="giaTu" value="@ViewBag.GiaTu" min="0" step="1000" /></label>
+    <label>đến <input type="number" name="giaDen" value="@ViewBag.GiaDen" min="0" step="1000" /></label>
+    <button type="submit">Tìm</button>
+</form>
+<p class="wrap ketqua-timkiem">
+    @if (Model.TotalItemCount == 0)
+    {
+        <text>Không tìm thấy món phù hợp. Hãy thử từ khoá ngắn hơn hoặc bỏ bớt điều kiện lọc.</text>
+    }
+    else
+    {
+        <text>Tìm thấy @Model.TotalItemCount món.</text>
+    }
+</p>
+@if (Model.TotalItemCount > 0)
+{
+    @Html.Partial("_DanhSachMon", Model)
+    <div class="col_2_of_footer-top span_1_of_footer-top">
+        <div class="MenuTrang">
+            @Html.PagedListPager(Model, page => Url.Action("TimKiem", new { tuKhoa = ViewBag.TuKhoa, maTheLoai = ViewBag.TheLoaiDaChon, giaTu = ViewBag.GiaTu, giaDen = ViewBag.GiaDen, page = page }))
+            <p>Trang @Model.PageNumber/@Model.PageCount</p>
+        </div>
+    </div>
+}

@@ -1,6 +1,7 @@
 ﻿@using WebTraSua.Models;
+@model ChiTietSanPham
 @{
-    ViewBag.Title = "Chi Tiêt Sản Phẩm";
+    ViewBag.Title = "Chi Tiết Sản Phẩm";
     Layout = "~/Views/Shared/_LayoutUser.cshtml";
 }
 <!----details-product-slider--->
@@ -15,10 +16,7 @@
             thumb_image_width: 300,
             thumb_image_height: 400,
 
-            show_hint: true,
-            click_callback: function (image_anchor, instance_id) {
-                alert('Callback example:\nYou clicked on an image with the anchor: "' + image_anchor + '"\n(in Etalage instance: "' + instance_id + '")');
-            }
+            show_hint: true
         });
         // This is for the dropdown list example:
         $('.dropdownlist').change(function () {
@@ -57,42 +55,28 @@
     <div class="wrap">
         <div class="cont span_2_of_3">
             <div class="cont1 span_1_of_a1">
-                <p class="m_desc" style="font-size:15px"><Span style="font-weight: bold;font-size:20px">Phân Loại Sản Phẩm : </Span>@Model.PhanLoaiSanPham.Loai</p>
+                <p class="m_desc" style="font-size:15px"><Span style="font-weight: bold;font-size:20px">Phân Loại Sản Phẩm : </Span>@(Model.PhanLoaiSanPham == null ? "" : Model.PhanLoaiSanPham.Loai)</p>
                 <p class="m_desc" style="font-size:15px"><Span style="font-weight: bold;font-size:20px">Nguyên Liệu : </Span>@Model.NguyenLieu</p>
                 <p class="m_desc" style="font-size:15px"><Span style="font-weight: bold;font-size:20px">Mô Tả : </Span>@Model.MoTa</p>
                 <div class="price_single">
                     <span class="actual">Giá: @WebTraSua.Models.TienTe.VND(Model.GiaBan)</span>
                 </div>
-                <div class="social_single">
-                    <ul>
-                        <li class="fb"><a href="#"><span> </span></a></li>
-                        <li class="tw"><a href="#"><span> </span></a></li>
-                        <li class="g_plus"><a href="#"><span> </span></a></li>
-                        <li class="rss"><a href="#"><span> </span></a></li>
-                    </ul>
-                </div>
-                <br />
-                <button class="button2"><a style="color:#FFF" href="@Url.Action("ThemGioHang", "GioHang", new { @iMaSP= @Model.MaSP,@strURL= Request.Url.ToString()})"> Giỏ Hàng</a></button>
+                <p class="m_desc"><span>Tình Trạng : </span>@(Model.SlTon > 0 ? "Còn " + Model.SlTon + " phần" : "Hết hàng")</p>
+                @if (Model.SlTon > 0)
+                {
+                    <button class="button2"><a style="color:#FFF" href="@Url.Action("ThemGioHang", "GioHang", new { iMaSP = Model.MaSP, strURL = Request.RawUrl })"> Giỏ Hàng</a></button>
+                }
             </div>
             <div class="labout span_1_of_a1">
                 <!-- start product_slider -->
                 <ul id="etalage">
-                    <li>
-                        <img class="etalage_thumb_image" src="~/images/@Model.AnhBia" />
-                        <img class="etalage_source_image" src="~/images/@Model.AnhBia" />
-                    </li>
-                    <li>
-                        <img class="etalage_thumb_image" src="~/images/@Model.Anh_1" />
-                        <img class="etalage_source_image" src="~/images/@Model.Anh_1" />
-                    </li>
-                    <li>
-                        <img class="etalage_thumb_image" src="~/images/@Model.Anh_2" />
-                        <img class="etalage_source_image" src="~/images/@Model.Anh_2" />
-                    </li>
-                    <li>
-                        <img class="etalage_thumb_image" src="~/images/@Model.Anh_3" />
-                        <img class="etalage_source_image" src="~/images/@Model.Anh_3" />
-                    </li>
+                    @foreach (string anh in new[] { Model.AnhBia, Model.Anh_1, Model.Anh_2, Model.Anh_3 }.Where(n => !String.IsNullOrEmpty(n)))
+                    {
+                        <li>
+                            <img class="etalage_thumb_image" src="@Url.Content("~/images/" + anh)" alt="@Model.TenSP" />
+                            <img class="etalage_source_image" src="@Url.Content("~/images/" + anh)" alt="" />
+                        </li>
+                    }
                 </ul>
                 <!-- end product_slider -->
             </div>

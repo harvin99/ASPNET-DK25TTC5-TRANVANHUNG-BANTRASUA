@@ -1,15 +1,14 @@
-﻿
-using System;
-using System.Collections.Generic;
+﻿using System;
 using System.Linq;
-using System.Web;
-using WebTraSua.Models;
 
 namespace WebTraSua.Models
 {
+    /// <summary>Một dòng trong giỏ hàng, được lưu trong Session.</summary>
     public class GioHang
     {
-        DataClasses1DataContext data = new DataClasses1DataContext();
+        /// <summary>Số lượng tối đa của một món trong mỗi đơn hàng.</summary>
+        public const int SlToiDa = 50;
+
         public int MaSP { set; get; }
         public String sTenSP { set; get; }
         public String sAnhBia { set; get; }
@@ -19,14 +18,14 @@ namespace WebTraSua.Models
         {
             get { return iSlMua * dGiaBan; }
         }
-        // khỏi tạo giỏ hàng theo MAsach được truyền vào với sl mặc định là 1
-        public GioHang(int MaSP)
+
+        // Khởi tạo dòng giỏ hàng từ sản phẩm, số lượng mặc định là 1
+        public GioHang(ChiTietSanPham sp)
         {
-            this.MaSP = MaSP;
-            ChiTietSanPham sp = data.ChiTietSanPhams.Single(n => n.MaSP == this.MaSP);
+            MaSP = sp.MaSP;
             sTenSP = sp.TenSP;
             sAnhBia = sp.AnhBia;
-            dGiaBan = decimal.Parse(sp.GiaBan.ToString());
+            dGiaBan = sp.GiaBan ?? 0;
             iSlMua = 1;
         }
     }

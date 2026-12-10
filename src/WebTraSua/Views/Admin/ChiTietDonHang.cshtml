@@ -1,0 +1,55 @@
+﻿@using WebTraSua.Models;
+@model DonDatHang
+@{
+    ViewBag.Title = "Đơn Hàng " + Model.MaDonHang;
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+<h2>Đơn hàng số @Model.MaDonHang</h2>
+<dl class="dl-horizontal">
+    @if (Model.KhachHang != null)
+    {
+        <dt>Khách hàng</dt><dd>@Model.KhachHang.HoTen</dd>
+        <dt>Điện thoại</dt><dd>@Model.KhachHang.DienThoai_KH</dd>
+        <dt>Địa chỉ giao</dt><dd>@Model.KhachHang.DiaChi_KH</dd>
+    }
+    <dt>Ngày đặt</dt><dd>@String.Format("{0:dd/MM/yyyy HH:mm}", Model.NgayDat)</dd>
+</dl>
+<table class="table">
+    <tr>
+        <th>Ảnh</th>
+        <th>Tên sản phẩm</th>
+        <th>Số lượng</th>
+        <th>Đơn giá</th>
+        <th>Thành tiền</th>
+    </tr>
+    @foreach (var ct in Model.ChiTietDonHangs)
+    {
+        <tr>
+            <td><img src="@Url.Content("~/images/" + ct.ChiTietSanPham.AnhBia)" alt="" /></td>
+            <td>@ct.ChiTietSanPham.TenSP</td>
+            <td>@ct.SlMua</td>
+            <td>@TienTe.Tien(ct.DonGia)</td>
+            <td>@TienTe.Tien(ct.SlMua * ct.DonGia)</td>
+        </tr>
+    }
+    <tr>
+        <td colspan="4"><b>Tổng tiền</b></td>
+        <td><b>@TienTe.VND(Model.ChiTietDonHangs.Sum(n => n.SlMua * n.DonGia))</b></td>
+    </tr>
+</table>
+<h3>Cập nhật trạng thái</h3>
+@using (Html.BeginForm("CapNhatDonHang", "Admin", new { id = Model.MaDonHang }, FormMethod.Post, new { @class = "loc" }))
+{
+    @Html.AntiForgeryToken()
+    <select class="form-control" name="daThanhToan" aria-label="Thanh toán">
+        <option value="false">Chưa thanh toán</option>
+        <option value="true" selected="@(Model.DaThanhToan == true)">Đã thanh toán</option>
+    </select>
+    <select class="form-control" name="daGiao" aria-label="Giao hàng">
+        <option value="false">Chưa giao</option>
+        <option value="true" selected="@(Model.TinhTrangGiaoHang == true)">Đã giao</option>
+    </select>
+    <label>Ngày giao <input class="form-control" type="date" name="ngayGiao" required value="@String.Format("{0:yyyy-MM-dd}", Model.NgayGiao)" /></label>
+    <button class="btn btn-default" type="submit">Lưu thay đổi</button>
+}
+<div>@Html.ActionLink("Về danh sách đơn hàng", "DonHang")</div>

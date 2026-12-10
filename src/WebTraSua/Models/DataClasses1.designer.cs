@@ -405,7 +405,7 @@ namespace WebTraSua.Models
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Pass_Admin", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Pass_Admin", DbType="VarChar(100) NOT NULL", CanBeNull=false)]
 		public string Pass_Admin
 		{
 			get
@@ -2553,7 +2553,7 @@ namespace WebTraSua.Models
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TaiKhoan", DbType="VarChar(50)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TaiKhoan", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
 		public string TaiKhoan
 		{
 			get
@@ -2573,7 +2573,7 @@ namespace WebTraSua.Models
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MatKhau", DbType="VarChar(50)")]
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MatKhau", DbType="VarChar(100) NOT NULL", CanBeNull=false)]
 		public string MatKhau
 		{
 			get

@@ -1,7 +1,7 @@
 ﻿
 @model WebTraSua.Models.ChiTietSanPham
 @{
-    ViewBag.Title = "ChiTietSanPham";
+    ViewBag.Title = "Chi Tiết Sản Phẩm";
     Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
 }
 <br /><br />
@@ -13,7 +13,7 @@
             @String.Format("{0:dd/MM/yyyy}", Model.NgayCapNhat)
         </dd>
 
-        <dt>Tên Đàn:</dt>
+        <dt>Tên Sản Phẩm:</dt>
         <dd>
             @Html.DisplayFor(model => model.TenSP)
         </dd>
@@ -45,23 +45,16 @@
         <dd>
             <img src="@Url.Content("~/images/" + Model.AnhBia)" width="120" />
         </dd>
-        <dt>Ảnh_1:</dt>
-        <dd>
-            <img src="@Url.Content("~/images/" + Model.Anh_1)" width="120" />
-        </dd>
-        <dt>Ảnh_2</dt>
-        <dd>
-            <img src="@Url.Content("~/images/" + Model.Anh_2)" width="120" />
-        </dd>
-        <dt>Ảnh_3</dt>
-        <dd>
-            <img src="@Url.Content("~/images/" + Model.Anh_3)" width="120" />
-        </dd>
+        @foreach (string anh in new[] { Model.Anh_1, Model.Anh_2, Model.Anh_3 }.Where(n => !String.IsNullOrEmpty(n)))
+        {
+            <dt>Ảnh phụ:</dt>
+            <dd><img src="@Url.Content("~/images/" + anh)" alt="" width="120" /></dd>
+        }
     </dl>
 </div>
 <br />
 <p style="font-size:20px">
     @Html.ActionLink("Về Trang Quản Lý", "SanPham") |
     @Html.ActionLink("Điều Chỉnh", "SuaSanPham", new { id = Model.MaSP }) |
-    @Html.ActionLink("Xóa", "XoaSanPham", new { id = Model.MaSP }) |
+    @Html.ActionLink("Xóa", "XoaSanPham", new { id = Model.MaSP })
 </p><br /><br />

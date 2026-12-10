@@ -1,0 +1,47 @@
+﻿@using WebTraSua.Models;
+@model ThongKe
+@{
+    ViewBag.Title = "Thống Kê";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+@helper Bang(string cotTen, string cotSoLuong, List<DongThongKe> ds)
+{
+    if (ds.Count == 0)
+    {
+        <div>Chưa có đơn hàng đã thanh toán trong khoảng ngày này.</div>
+    }
+    else
+    {
+        decimal lonNhat = Math.Max(ds.Max(n => n.DoanhThu), 1);
+        <table class="table bang-thongke">
+            <tr><th>@cotTen</th><th>@cotSoLuong</th><th>Doanh thu (VNĐ)</th><th></th></tr>
+            @foreach (var dong in ds)
+            {
+                <tr>
+                    <td>@dong.Ten</td>
+                    <td>@dong.SoLuong</td>
+                    <td>@TienTe.Tien(dong.DoanhThu)</td>
+                    <td><div class="cot" style="width:@((int)(dong.DoanhThu * 100 / lonNhat))%"></div></td>
+                </tr>
+            }
+        </table>
+    }
+}
+<h2>Thống Kê Doanh Thu</h2>
+<form class="loc" action="@Url.Action("ThongKe")" method="get">
+    <label>Từ ngày <input class="form-control" type="date" name="tuNgay" value="@Model.TuNgay.ToString("yyyy-MM-dd")" required /></label>
+    <label>Đến ngày <input class="form-control" type="date" name="denNgay" value="@Model.DenNgay.ToString("yyyy-MM-dd")" required /></label>
+    <button class="btn btn-default" type="submit">Xem</button>
+</form>
+<div class="so-lieu">
+    <div><b>@TienTe.VND(Model.DoanhThu)</b><span>Doanh thu đã thu</span></div>
+    <div><b>@TienTe.VND(Model.ChuaThu)</b><span>Chưa thanh toán</span></div>
+    <div><b>@Model.SoDon</b><span>Tổng số đơn</span></div>
+    <div><b>@Model.SoDonDaThanhToan</b><span>Đơn đã thanh toán</span></div>
+</div>
+<h3>Doanh thu theo ngày</h3>
+@Bang("Ngày", "Số đơn", Model.TheoNgay)
+<h3>Món bán chạy</h3>
+@Bang("Tên món", "Số lượng bán", Model.TheoMon)
+<h3>Món sắp hết hàng</h3>
+@Html.Partial("_SapHet", Model.SapHet)

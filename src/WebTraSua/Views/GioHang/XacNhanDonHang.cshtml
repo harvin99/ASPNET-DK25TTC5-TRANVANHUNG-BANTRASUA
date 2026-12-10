@@ -2,6 +2,12 @@
     ViewBag.Title = "Xác Nhận";
     Layout = "~/Views/Shared/_LayoutUser.cshtml";
 }
-<hr />
-<h2 style="font-size:35px;text-align:center">Đơn Đặt Hàng Đã Gửi Đi, Rất Hân Hạnh Được Phục Vụ !</h2>
-<p style="font-size:40px;text-align:center">@Html.ActionLink("Về Trang Chủ", "Index", "WebTraSua")</p>
+<h2>Đặt hàng thành công</h2>
+<p class="wrap ketqua-timkiem">
+    @if (ViewBag.MaDonHang != null)
+    {
+        <text>Mã đơn hàng của bạn là <b>@ViewBag.MaDonHang</b>.</text>
+    }
+    Cửa hàng sẽ liên hệ và giao hàng theo ngày bạn đã chọn.
+</p>
+<p class="wrap ketqua-timkiem">@Html.ActionLink("Theo dõi đơn hàng", "DonHang", "NguoiDung") &nbsp; @Html.ActionLink("Về trang chủ", "Index", "WebTraSua")</p>

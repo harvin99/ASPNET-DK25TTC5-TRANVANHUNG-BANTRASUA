@@ -16,7 +16,7 @@ echo =====================================
 echo.
 
 echo [1/4] Dang tao database QuanLiTraSua...
-sqlcmd -S .\SQLEXPRESS -E -i "%ROOT%QuanLiTraSua.sql"
+sqlcmd -S .\SQLEXPRESS -E -b -f 65001 -i "%ROOT%QuanLiTraSua.sql"
 if errorlevel 1 (
     echo.
     echo [!] Khong tao duoc database bang sqlcmd.

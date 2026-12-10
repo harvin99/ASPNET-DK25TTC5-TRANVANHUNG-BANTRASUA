@@ -1,68 +1,115 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web;
 using System.Web.Mvc;
 using WebTraSua.Models;
 using PagedList;
-using PagedList.Mvc;
 
 namespace WebTraSua.Controllers
 {
     public class WebTraSuaController : Controller
     {
-        // GET: WebTraSua
+        // Số sản phẩm trên một trang
+        private const int SoMonMoiTrang = 6;
         DataClasses1DataContext data = new DataClasses1DataContext();
-        private List<ChiTietSanPham> Laysanphammoi(int count)
-        {
-            // sắp xếp giảm dần theo ngày cập nhật, lấy count dòng đầu
-            return data.ChiTietSanPhams.OrderByDescending(a => a.NgayCapNhat).Take(count).ToList();
-        }
+
+        // Trang chủ: toàn bộ thực đơn, món cập nhật gần nhất đứng trước
         public ActionResult Index(int? page)
         {
-           
-            // tạo bien quy dinh so san phẩm trên 1 trang
-            int pageSize = 6;
-            // tạo biến số trang
-            int pageNum = (page ?? 1);
-            // lấy  top  6 bán chạy nhất
-            var danmoi = Laysanphammoi(15);
-            return View(danmoi.ToPagedList(pageNum, pageSize));
-            
+            var sanpham = data.ChiTietSanPhams.OrderByDescending(a => a.NgayCapNhat).ThenBy(a => a.MaSP);
+            return View(sanpham.ToPagedList(SoTrang(page), SoMonMoiTrang));
         }
+
         public ActionResult PhanLoaiSanPham()
         {
-            var phanloaisanpham = from phanloai in data.PhanLoaiSanPhams select phanloai;
-            return PartialView(phanloaisanpham);
+            return PartialView(data.PhanLoaiSanPhams.OrderBy(n => n.MaLoai).ToList());
         }
+
         public ActionResult TheLoaiSanPham()
         {
-            var theloaisanpham = from theloai in data.TheLoaiSanPhams select theloai;
-            return PartialView(theloaisanpham);
+            return PartialView(data.TheLoaiSanPhams.OrderBy(n => n.MaTheLoai).ToList());
         }
+
         public ActionResult SP_TheoPhanLoai(int id, int? page)
         {
-            int pageSize = 6;
-            int pageNum = (page ?? 1);
-            // lấy  top  6 bán chạy nhất
-            var phanloai = from s in data.ChiTietSanPhams where s.MaLoai == id select s;
-            return View(phanloai.ToPagedList(pageNum, pageSize));
+            var phanloai = data.PhanLoaiSanPhams.SingleOrDefault(n => n.MaLoai == id);
+            if (phanloai == null)
+            {
+                return HttpNotFound();
+            }
+            ViewBag.MaNhom = id;
+            ViewBag.TenNhom = phanloai.Loai;
+            var sanpham = data.ChiTietSanPhams.Where(s => s.MaLoai == id).OrderBy(s => s.MaSP);
+            return View(sanpham.ToPagedList(SoTrang(page), SoMonMoiTrang));
         }
+
         public ActionResult SP_TheoTheLoai(int id, int? page)
         {
-            int pageSize = 6;
-            int pageNum = (page ?? 1);
-            var theloai = from s in data.ChiTietSanPhams where s.MaTheLoai == id select s;
-            return View(theloai.ToPagedList(pageNum, pageSize));
+            var theloai = data.TheLoaiSanPhams.SingleOrDefault(n => n.MaTheLoai == id);
+            if (theloai == null)
+            {
+                return HttpNotFound();
+            }
+            ViewBag.MaNhom = id;
+            ViewBag.TenNhom = theloai.TenTheLoai;
+            var sanpham = data.ChiTietSanPhams.Where(s => s.MaTheLoai == id).OrderBy(s => s.MaSP);
+            return View(sanpham.ToPagedList(SoTrang(page), SoMonMoiTrang));
         }
+
+        // Tìm kiếm tương đối theo tên món, nguyên liệu; lọc thêm theo thể loại và khoảng giá
+        public ActionResult TimKiem(string tuKhoa, int? maTheLoai, int? giaTu, int? giaDen, int? page)
+        {
+            IQueryable<ChiTietSanPham> truyvan = data.ChiTietSanPhams;
+            if (maTheLoai.HasValue)
+            {
+                truyvan = truyvan.Where(s => s.MaTheLoai == maTheLoai.Value);
+            }
+            if (giaTu.HasValue)
+            {
+                truyvan = truyvan.Where(s => s.GiaBan >= giaTu.Value);
+            }
+            if (giaDen.HasValue)
+            {
+                truyvan = truyvan.Where(s => s.GiaBan <= giaDen.Value);
+            }
+            List<ChiTietSanPham> ketqua = Models.TimKiem.LocSanPham(truyvan.ToList(), tuKhoa).ToList();
+
+            ViewBag.TenNhom = "Kết quả";
+            ViewBag.TuKhoa = tuKhoa;
+            ViewBag.GiaTu = giaTu;
+            ViewBag.GiaDen = giaDen;
+            ViewBag.TheLoaiDaChon = maTheLoai;
+            ViewBag.DanhSachTheLoai = new SelectList(data.TheLoaiSanPhams.OrderBy(n => n.MaTheLoai).ToList(), "MaTheLoai", "TenTheLoai", maTheLoai);
+            return View(ketqua.ToPagedList(SoTrang(page), SoMonMoiTrang));
+        }
+
         public ActionResult ChiTietSanPham(int id)
         {
-            var chitiet = from l in data.ChiTietSanPhams where l.MaSP == id select l;
-            return View(chitiet.Single());
+            var sanpham = data.ChiTietSanPhams.SingleOrDefault(n => n.MaSP == id);
+            if (sanpham == null)
+            {
+                return HttpNotFound();
+            }
+            return View(sanpham);
         }
+
         public ActionResult LienHe()
         {
             return View();
+        }
+
+        private static int SoTrang(int? page)
+        {
+            return Math.Max(page ?? 1, 1);
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                data.Dispose();
+            }
+            base.Dispose(disposing);
         }
     }
 }

@@ -1,8 +1,13 @@
 ﻿
 @using WebTraSua.Models;
 
+@{
+    string sdtCuaHang = CuaHang.SoDienThoai();
+    // Banner lớn chỉ hiện ở trang đầu của thực đơn để các trang khác vào thẳng nội dung
+    bool hienBanner = (string)ViewContext.RouteData.Values["controller"] == "WebTraSua" && (string)ViewContext.RouteData.Values["action"] == "Index" && String.IsNullOrEmpty(Request.QueryString["page"]);
+}
 <!DOCTYPE HTML>
-<html>
+<html lang="vi">
 <head>
 
     <title>Trà Mây</title>
@@ -58,7 +63,7 @@
 <body>
     <div class="header-top">
         <div class="wrap">
-            <div><a href="@Url.Action("Index", "WebTraSua")"><img src="~/images/Logo_Webtrasua.png" title="Trang Chủ" height="100" width="500" /></a><span style="font-size:20px;font-style:italic">Chào @Session["HoTen"]</span>@{Html.RenderAction("GioHangPartial", "GioHang");}</div>
+            <div><a href="@Url.Action("Index", "WebTraSua")"><img src="@Url.Content("~/images/" + WebTraSua.Models.CuaHang.Logo())" alt="Trà Mây" title="Trang Chủ" height="56" /></a>@Html.Partial("_OTimKiem")@if (Session["HoTen"] != null){<span>Chào @Session["HoTen"]</span>}@{Html.RenderAction("GioHangPartial", "GioHang");}</div>
             <div style="font-size:20px"> </div>
             <div class="clear"></div>
         </div>
@@ -104,12 +109,13 @@
                         </div>
                     </div>
                 </li>
-                <li style="float:right"><a class="color10" href="@Url.Action("DangNhap", "NguoiDung")">Đăng Nhập</a></li>
-                <li style="float:right"><a class="color8" href="@Url.Action("LienHe", "WebTraSua")">Liên Hệ</a></li>
+                @Html.Partial("_MenuPhai")
             </ul>
             <div class="clear"></div>
         </div>
     </div>
+    @if (hienBanner)
+    {
     <div class="index-banner">
         <div class="wmuSlider example1" style="height: 560px;">
             <div class="wmuSliderWrapper">
@@ -177,13 +183,14 @@
             <a class="wmuSliderPrev">Previous</a><a class="wmuSliderNext">Next</a><ul class="wmuSliderPagination"><li><a href="#" class="wmuActive">0</a></li><li><a href="#" class="">1</a></li><li><a href="#" class="">2</a></li><li><a href="#" class="">3</a></li><li><a href="#" class="">4</a></li></ul>
         </div>
         <script src="~/Scripts/jquery.wmuSlider.js"></script>
-        <script type="text/javascript" src="~/Scripts/modernizr.custom.min.js"></script>
         <script>
                 $('.example1').wmuSlider();
         </script>
     </div>
+    }
     <div class="main">
         <div>
+            @Html.Partial("_ThongBao")
             @RenderBody()
         </div>
     </div>
@@ -194,8 +201,8 @@
             <div class="clear"></div>
             <div class="row">
                 <div class="copy" style="text-align:left;font-size:25px">
-                    <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#9835; Giờ Mở Cửa: 8h-22h &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#9835; Địa chỉ: <a href="https://goo.gl/maps/kWxBbVyKSQn">475A Điện Biên Phủ, Phường 25, Quận Bình Thạnh, Tp.HCM</a></p>
-                    <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#9835; Hỗ Trợ: <a href="tel:0364777144">0364777144</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#9835; Facebook: <a class="facebook" href="https://www.facebook.com/tiemtramay"> Trà Mây</a></p>
+                    <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#9835; Giờ Mở Cửa: 8h-22h &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#9835; Địa chỉ: <a href="https://www.google.com/maps/search/?api=1&query=475A+%C4%90i%E1%BB%87n+Bi%C3%AAn+Ph%E1%BB%A7+B%C3%ACnh+Th%E1%BA%A1nh">475A Điện Biên Phủ, Phường 25, Quận Bình Thạnh, Tp.HCM</a></p>
+                    <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#9835; Hỗ Trợ: <a href="tel:@sdtCuaHang">@sdtCuaHang</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#9835; Facebook: <a class="facebook" href="https://www.facebook.com/tiemtramay"> Trà Mây</a></p>
                     <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&#9835; Email: <a class="emailbc" href="mailto:hungtx1001@gmail.com">tiemtramay@gmail.com</a></p>
                 </div>
             </div>
@@ -277,7 +284,7 @@
     </script>
     <div id="fb-root"></div>
     <div id="cfacebook">
-        <a href="javascript:;" class="chat_fb" onClick="return:false;"><i class="fa fa-facebook-square"></i>Chat trực tiếp với Cửa Hàng</a>
+        <a href="javascript:;" class="chat_fb" ><i class="fa fa-facebook-square"></i>Chat trực tiếp với Cửa Hàng</a>
         <div class="fchat">
             <div style="width:250px;" class="fb-page"
                  data-href="https://www.facebook.com/tiemtramay"
@@ -318,7 +325,7 @@
             }
         }
     </style>
-    <a href="tel:0364777144" title="Gọi 0364777144" onclick="_gaq.push(['_trackEvent', 'Contact', 'Call Now Button', 'Phone']);" id="floating-phone">
+    <a href="tel:@sdtCuaHang" title="Gọi @sdtCuaHang" id="floating-phone">
         <i class="uk-icon-phone"></i>
     </a>
     <!--/gọi dt-->

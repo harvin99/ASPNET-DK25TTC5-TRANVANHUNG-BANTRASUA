@@ -1,4 +1,4 @@
-# Website Bán Trà Sữa -    Trần Văn Hưng
+# Website Bán Trà Sữa - Trần Văn Hưng
 
 Website thương mại điện tử bán trà sữa trực tuyến, built với **ASP.NET MVC 5 (C#)**, LINQ to SQL và SQL Server.
 
@@ -6,7 +6,7 @@ Website thương mại điện tử bán trà sữa trực tuyến, built với 
 
 ## Máy cần cài gì
 
-- **Visual Studio 2017 trở lên** (kèm workload ASP.NET, .NET Framework 4.5+) - Tải tại: https://visualstudio.microsoft.com/downloads/
+- **Visual Studio 2019 trở lên** (kèm workload ASP.NET and web development, .NET Framework 4.8) - Tải tại: https://visualstudio.microsoft.com/downloads/
 - **SQL Server** - Dùng SQL Server Express là đủ (kèm SSMS để chạy file SQL)
 
 ---
@@ -31,7 +31,7 @@ Script sẽ tạo CSDL `QuanLiTraSua` cùng dữ liệu mẫu (sản phẩm, th�
 
 ### Bước 2: Sửa đường dẫn database
 Mở file `src/WebTraSua/Web.config` bằng Notepad hoặc VS Code.
-Tìm dòng `Data Source=...`, sửa thành server SQL trên máy bạn:
+Tìm `Data Source=...` trong cả 3 chuỗi kết nối, sửa thành server SQL trên máy bạn (mặc định là `.\SQLEXPRESS`):
 
 | Loại SQL Server | Data Source |
 |---|---|
@@ -72,13 +72,13 @@ Truy cập: **http://localhost:64335**
 ASPNET-DK25TTC5-TRANVANHUNG-BANTRASUA/
 ├── Chay-Du-An.bat        # Script chạy nhanh
 ├── Chay-Day-Du-Chu.bat   # Script cài đặt + chạy
-├── Progress_Report/      # Báo cáo tiến độ
+├── progress-report/      # Báo cáo tiến độ
 ├── src/WebTraSua/
 │   ├── Controllers/      # Xử lý logic
 │   ├── Models/           # Cấu trúc dữ liệu
 │   ├── Views/            # Giao diện
 │   └── Web.config        # Cấu hình database
-├── thesis/               # Báo cáo đồ án
+├── thesis/               # Báo cáo đồ án (slide bảo vệ trong thesis/abs)
 ├── QuanLiTraSua.sql      # Script tạo database
 └── README.md             # File này
 ```
@@ -87,8 +87,8 @@ ASPNET-DK25TTC5-TRANVANHUNG-BANTRASUA/
 
 ## Tính năng chính
 
-- **Khách hàng**: Xem sản phẩm theo thể loại, xem chi tiết, giỏ hàng, đặt hàng, đăng ký/đăng nhập
-- **Admin**: Quản lý sản phẩm, quản lý thể loại, quản lý phân loại, quản lý đơn hàng, cập nhật thông tin cửa hàng
+- **Khách hàng**: Xem và tìm kiếm sản phẩm, giỏ hàng, đặt hàng, theo dõi đơn hàng, đăng ký/đăng nhập, quản lý tài khoản
+- **Admin**: Quản lý sản phẩm, thể loại, phân loại, đơn hàng; thống kê doanh thu; cập nhật thông tin cửa hàng
 - **2 vai trò**: Admin, Khách hàng
 
 ---
@@ -123,22 +123,24 @@ ASPNET-DK25TTC5-TRANVANHUNG-BANTRASUA/
 - **🏠 Trang chủ** – Banner slide, giới thiệu sản phẩm nổi bật
 - **🧋 Xem menu theo thể loại** – Trà sữa, trà trái cây, cà phê, đá xay, topping
 - **🔎 Xem theo phân loại** – Bán chạy, món mới, khuyến mãi
+- **🔍 Tìm kiếm tương đối** – Không phân biệt hoa thường, có dấu hay không dấu (`tra dao` tìm ra "Trà đào cam sả"), lọc theo thể loại và khoảng giá
 - **📄 Chi tiết sản phẩm** – Mô tả, giá, nhiều hình ảnh, tình trạng còn hàng
 - **🛒 Giỏ hàng** – Thêm / xoá / cập nhật số lượng, tự tính tổng tiền
-- **📦 Đặt hàng** – Nhập thông tin giao hàng, xác nhận đơn và theo dõi trạng thái
-- **👤 Quản lý tài khoản** – Đăng ký, đăng nhập, đổi mật khẩu
+- **📦 Đặt hàng** – Chọn ngày giao, kiểm tra tồn kho, xác nhận đơn và theo dõi trạng thái
+- **👤 Quản lý tài khoản** – Đăng ký, đăng nhập, sửa thông tin giao hàng, đổi mật khẩu
 
 ### 🔧 Dành cho Admin
 - **🔐 Trang đăng nhập quản trị riêng** – Tách biệt với đăng nhập khách hàng
 - **🧋 Quản lý sản phẩm** – Thêm / sửa / xoá, upload tối đa 4 hình cho mỗi món
 - **🗂️ Quản lý thể loại** – Thêm / sửa / xoá thể loại kèm logo
 - **🏷️ Quản lý phân loại** – Gắn nhãn bán chạy / món mới / khuyến mãi
-- **📋 Quản lý đơn đặt hàng** – Xem chi tiết, cập nhật trạng thái thanh toán và giao hàng
+- **📋 Quản lý đơn đặt hàng** – Tìm, lọc theo trạng thái, xem chi tiết, cập nhật thanh toán và giao hàng
+- **📊 Thống kê** – Doanh thu theo khoảng ngày, món bán chạy, món sắp hết hàng
 - **⚙️ Cập nhật thông tin cửa hàng** – Logo và số điện thoại hiển thị trên website
 
 ### 🔐 Bảo mật & Phân quyền
-- **ASP.NET Identity 2.2 + OWIN** – Xác thực người dùng khách hàng
-- **Session-based admin** – Khu vực quản trị yêu cầu đăng nhập riêng
+- **Mật khẩu được băm** – PBKDF2 có muối ngẫu nhiên, không lưu mật khẩu dạng thô
+- **Phân quyền** – Mọi trang quản trị đều kiểm tra đăng nhập (`[KiemTraAdmin]`); khách chỉ xem được đơn hàng của mình
 - **Anti-forgery token** – Chống CSRF cho các form gửi dữ liệu
 
 ---
@@ -148,16 +150,16 @@ ASPNET-DK25TTC5-TRANVANHUNG-BANTRASUA/
 | Thành phần | Công nghệ |
 |------------|-----------|
 | **Ngôn ngữ** | C# |
-| **Backend Framework** | ASP.NET MVC 5.2.3 (.NET Framework 4.5) |
+| **Backend Framework** | ASP.NET MVC 5.2.3 (.NET Framework 4.8) |
 | **Database** | Microsoft SQL Server |
 | **ORM** | LINQ to SQL (`DataClasses1.dbml`) + Entity Framework 6.1.3 |
-| **Authentication** | ASP.NET Identity 2.2 + OWIN |
+| **Authentication** | Session + mật khẩu băm PBKDF2 (có sẵn khung ASP.NET Identity 2.2 + OWIN) |
 | **Frontend** | Razor View, HTML5, CSS3, JavaScript |
 | **UI Framework** | Bootstrap 3 + jQuery |
 | **Phân trang** | PagedList.Mvc |
 
 ### 🎨 Thiết kế UI
-- **Tông màu chủ đạo**: Nâu sữa – kem, gợi cảm giác đồ uống
+- **Tông màu chủ đạo**: Xanh teal trên nền sáng, theo bộ nhận diện Trà Mây
 - **Bố cục**: Banner slide trang chủ, lưới sản phẩm dạng card
 - **Hiệu ứng**: Hover trên card sản phẩm, chuyển trang mượt
 - **Responsive**: Tối ưu cho Desktop và Tablet
@@ -171,16 +173,20 @@ src/WebTraSua/
 │
 ├── Controllers/
 │   ├── HomeController.cs          # Trang chủ, giới thiệu, liên hệ
-│   ├── WebTraSuaController.cs     # Danh sách sản phẩm, thể loại, phân loại, chi tiết
-│   ├── GioHangController.cs       # Giỏ hàng, đặt hàng, thanh toán
-│   ├── AdminController.cs         # Quản trị (sản phẩm, thể loại, đơn hàng)
-│   ├── AccountController.cs       # Đăng ký, đăng nhập, quên mật khẩu
-│   ├── ManageController.cs        # Quản lý tài khoản cá nhân
-│   └── NguoiDungController.cs     # Thông tin người dùng
+│   ├── WebTraSuaController.cs     # Thực đơn, tìm kiếm, thể loại, phân loại, chi tiết
+│   ├── GioHangController.cs       # Giỏ hàng, đặt hàng
+│   ├── NguoiDungController.cs     # Đăng ký, đăng nhập, tài khoản, đơn hàng của khách
+│   ├── AdminController.cs         # Quản trị sản phẩm, danh mục, đơn hàng, thống kê
+│   └── Account/ManageController.cs # Khung mẫu ASP.NET Identity
 │
 ├── Models/
 │   ├── DataClasses1.dbml          # LINQ to SQL — ánh xạ toàn bộ bảng CSDL
 │   ├── GioHang.cs                 # Model giỏ hàng (lưu trong Session)
+│   ├── TimKiem.cs                 # Tìm kiếm tương đối, bỏ dấu tiếng Việt
+│   ├── ThongKe.cs                 # Số liệu thống kê
+│   ├── MatKhau.cs                 # Băm và kiểm tra mật khẩu
+│   ├── KiemTraAdminAttribute.cs   # Bộ lọc phân quyền trang quản trị
+│   ├── CuaHang.cs, TienTe.cs      # Thông tin cửa hàng, định dạng tiền
 │   ├── IdentityModels.cs          # Model người dùng ASP.NET Identity
 │   ├── AccountViewModels.cs       # ViewModel đăng ký / đăng nhập
 │   └── ManageViewModels.cs        # ViewModel quản lý tài khoản
@@ -190,7 +196,7 @@ src/WebTraSua/
 │   ├── WebTraSua/                 # Views sản phẩm
 │   ├── GioHang/                   # Views giỏ hàng, đặt hàng
 │   ├── Admin/                     # Views quản trị
-│   ├── Account/                   # Views tài khoản
+│   ├── NguoiDung/                 # Views tài khoản, đơn hàng của khách
 │   └── Shared/                    # Layout và partial views
 │
 ├── Content/                       # CSS
@@ -266,7 +272,7 @@ CSDL tên **`QuanLiTraSua`** gồm các bảng chính:
 ## 🚀 Hướng dẫn cài đặt và chạy
 
 ### 1️⃣ Yêu cầu hệ thống
-- **Visual Studio 2017** trở lên (hoặc 2015) với .NET Framework 4.5+
+- **Visual Studio 2019** trở lên với .NET Framework 4.8
 - **SQL Server Express** trở lên + **SSMS**
 - **Git** (để clone repository)
 
@@ -296,7 +302,10 @@ File `QuanLiTraSua.sql` đã tạo sẵn:
 - **1 tài khoản khách hàng demo**: `khachhang` / `123456`
 - **5 thể loại** (Trà sữa, Trà trái cây, Cà phê, Đá xay, Topping) và **3 phân loại** (Bán chạy, Món mới, Khuyến mãi)
 - **15 sản phẩm mẫu** kèm hình ảnh có sẵn trong `src/WebTraSua/images`
+- **4 đơn hàng mẫu** để xem trang đơn hàng và thống kê
 - **Cấu hình cửa hàng** (logo, số điện thoại)
+
+> Chạy lại script sẽ xoá CSDL `QuanLiTraSua` cũ và tạo lại từ đầu.
 
 ---
 
@@ -313,35 +322,45 @@ File `QuanLiTraSua.sql` đã tạo sẵn:
 | `/WebTraSua/SP_TheoPhanLoai/{id}` | GET | Sản phẩm theo phân loại |
 | `/WebTraSua/ChiTietSanPham/{id}` | GET | Chi tiết sản phẩm |
 | `/WebTraSua/LienHe` | GET | Trang liên hệ |
-| `/Account/Login` | GET/POST | Đăng nhập |
-| `/Account/Register` | GET/POST | Đăng ký tài khoản |
+| `/WebTraSua/TimKiem` | GET | Tìm kiếm theo từ khoá, thể loại, khoảng giá |
+| `/NguoiDung/DangNhap` | GET/POST | Đăng nhập |
+| `/NguoiDung/DangKi` | GET/POST | Đăng ký tài khoản |
+| `/NguoiDung/TaiKhoan` | GET/POST | Thông tin tài khoản |
+| `/NguoiDung/DoiMatKhau` | GET/POST | Đổi mật khẩu |
+| `/NguoiDung/DonHang` | GET | Đơn hàng của tôi |
+| `/NguoiDung/ChiTietDonHang/{id}` | GET | Chi tiết một đơn hàng |
 
 ### 🛒 Giỏ hàng & Đặt hàng
 | Route | Method | Mô tả |
 |-------|--------|-------|
 | `/GioHang/ThemGioHang` | GET | Thêm sản phẩm vào giỏ |
 | `/GioHang/GioHang` | GET | Xem giỏ hàng |
-| `/GioHang/CapnhatGioHang` | POST | Cập nhật số lượng |
-| `/GioHang/XoaGiohang/{iMaSP}` | GET | Xoá 1 sản phẩm khỏi giỏ |
+| `/GioHang/CapNhatGioHang` | POST | Cập nhật số lượng |
+| `/GioHang/XoaGioHang?iMaSP={id}` | GET | Xoá 1 sản phẩm khỏi giỏ |
 | `/GioHang/XoaTatCaGioHang` | GET | Xoá toàn bộ giỏ hàng |
 | `/GioHang/DatHang` | GET/POST | Nhập thông tin và đặt hàng |
-| `/GioHang/XacNhanDonHang` | GET | Xác nhận đơn hàng |
-| `/GioHang/ThanhToan_ThanhCong` | GET | Đặt hàng thành công |
+| `/GioHang/XacNhanDonHang/{id}` | GET | Đặt hàng thành công |
 
 ### 👨‍💼 Admin Routes
 | Route | Method | Mô tả |
 |-------|--------|-------|
 | `/Admin/Login` | GET/POST | Đăng nhập quản trị |
-| `/Admin/Index` | GET | Trang quản trị chính |
+| `/Admin/Index` | GET | Tổng quan |
+| `/Admin/DonHang` | GET | Danh sách đơn hàng, tìm và lọc |
+| `/Admin/ChiTietDonHang/{id}` | GET | Chi tiết đơn hàng |
+| `/Admin/CapNhatDonHang/{id}` | POST | Cập nhật thanh toán, giao hàng |
+| `/Admin/ThongKe` | GET | Thống kê doanh thu |
 | `/Admin/SanPham` | GET | Danh sách sản phẩm |
 | `/Admin/ThemMoiSanPham` | GET/POST | Thêm sản phẩm mới |
 | `/Admin/SuaSanPham/{id}` | GET/POST | Sửa sản phẩm |
-| `/Admin/XoaSanPham/{id}` | GET | Xoá sản phẩm |
+| `/Admin/XoaSanPham/{id}` | GET/POST | Xoá sản phẩm |
 | `/Admin/ChiTietSanPham/{id}` | GET | Chi tiết sản phẩm |
 | `/Admin/TheLoaiSanPham` | GET | Danh sách thể loại |
 | `/Admin/ThemMoiTheLoai` | GET/POST | Thêm thể loại |
 | `/Admin/SuaTheLoai/{id}` | GET/POST | Sửa thể loại |
-| `/Admin/XoaTheLoai/{id}` | GET | Xoá thể loại |
+| `/Admin/XoaTheLoai/{id}` | GET/POST | Xoá thể loại |
+| `/Admin/PhanLoaiSanPham` | GET | Quản lý phân loại |
+| `/Admin/CuaHang` | GET/POST | Logo, số điện thoại cửa hàng |
 
 ---
 
@@ -353,7 +372,7 @@ File `QuanLiTraSua.sql` đã tạo sẵn:
 3. Click vào sản phẩm để xem chi tiết (giá, mô tả, hình)
 4. Click "Thêm vào giỏ hàng"
 5. Vào giỏ hàng kiểm tra số lượng và tổng tiền
-6. Điền thông tin giao hàng và xác nhận đặt hàng
+6. Đăng nhập, chọn ngày giao và xác nhận đặt hàng
 
 ### Use Case 2: Khách hàng cập nhật giỏ hàng
 1. Vào trang giỏ hàng
@@ -363,14 +382,14 @@ File `QuanLiTraSua.sql` đã tạo sẵn:
 
 ### Use Case 3: Admin thêm món mới vào menu
 1. Đăng nhập `/Admin/Login` với tài khoản admin
-2. Vào "Quản lý sản phẩm" → "Thêm mới sản phẩm"
+2. Vào "Quản Lý" → "Sản Phẩm" → "Thêm sản phẩm mới"
 3. Nhập tên món, giá, mô tả, chọn thể loại và phân loại
 4. Upload tối đa 4 hình ảnh
 5. Lưu → món mới hiển thị ngay trên website
 
 ### Use Case 4: Admin xử lý đơn hàng
 1. Đăng nhập trang quản trị
-2. Vào "Quản lý đơn đặt hàng"
+2. Vào "Đơn Hàng" → "Xử lý"
 3. Xem chi tiết đơn (khách hàng, món, số lượng, tổng tiền)
 4. Cập nhật trạng thái thanh toán và giao hàng
 5. Lưu thay đổi
@@ -388,10 +407,8 @@ File `QuanLiTraSua.sql` đã tạo sẵn:
 ### 🔄 Roadmap tương lai
 - [ ] Tích hợp thanh toán online (VNPay, MoMo)
 - [ ] Gửi email/SMS xác nhận khi đơn thay đổi trạng thái
-- [ ] Tìm kiếm và lọc sản phẩm theo giá
 - [ ] Đánh giá và bình luận sản phẩm
 - [ ] Chương trình tích điểm cho khách hàng thân thiết
-- [ ] Thống kê doanh thu theo ngày / tháng cho Admin
 - [ ] Ứng dụng mobile đặt trà sữa
 
 ---
@@ -419,10 +436,5 @@ Dự án này được phát triển cho mục đích học tập và demo.
 **Lớp**: DK25TTC5
 **Mã học phần**: 220064 — Chuyên đề ASP.NET
 **Giảng viên hướng dẫn**: TS. Nguyễn Nhứt Lam
- Sđt : 0364777144
-
----
-
-## 🙏 Cảm ơn
-
-Cảm ơn đã quan tâm đến dự án! Nếu bạn thấy hữu ích, hãy cho một ⭐ trên GitHub!
+**Điện thoại**: 0364777144
+**Email**: hungtx1001@gmail.com

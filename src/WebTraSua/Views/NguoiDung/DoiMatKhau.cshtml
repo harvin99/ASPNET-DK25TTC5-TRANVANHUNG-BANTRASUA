@@ -1,0 +1,22 @@
+﻿@{
+    ViewBag.Title = "Đổi Mật Khẩu";
+    Layout = "~/Views/Shared/_LayoutUser.cshtml";
+}
+<h2>Đổi mật khẩu</h2>
+@using (Html.BeginForm("DoiMatKhau", "NguoiDung", FormMethod.Post, new { @class = "bieumau" }))
+{
+    @Html.AntiForgeryToken()
+    <label>
+        Mật khẩu hiện tại <input type="password" name="MatKhauCu" required autocomplete="current-password" />
+        @Html.ValidationMessage("MatKhauCu", new { @class = "loi" })
+    </label>
+    <label>
+        Mật khẩu mới <input type="password" name="MatKhauMoi" required minlength="6" autocomplete="new-password" />
+        @Html.ValidationMessage("MatKhauMoi", new { @class = "loi" })
+    </label>
+    <label>
+        Nhập lại mật khẩu mới <input type="password" name="NhapLaiMatKhau" required autocomplete="new-password" />
+        @Html.ValidationMessage("NhapLaiMatKhau", new { @class = "loi" })
+    </label>
+    <button type="submit">Đổi mật khẩu</button>
+}

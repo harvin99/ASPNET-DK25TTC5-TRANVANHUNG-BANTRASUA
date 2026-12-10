@@ -1,0 +1,28 @@
+﻿@using WebTraSua.Models;
+@model IEnumerable<ChiTietSanPham>
+<div class="wrap">
+    <div class="content-bottom" data-tieude="@(ViewBag.TenNhom ?? "Thực đơn")">
+        @foreach (var sp in Model)
+        {
+            <div class="box1">
+                <div class="col_1_of_3 span_1_of_3">
+                    <a href="@Url.Action("ChiTietSanPham", "WebTraSua", new { id = sp.MaSP })">
+                        <div class="view view-fifth">
+                            <div class="top_box">
+                                <p class="m_1">@sp.TenSP</p>
+                                <div class="grid_img">
+                                    <div class="css3"><img src="@Url.Content("~/images/" + sp.AnhBia)" alt="@sp.TenSP" width="300" height="370" /></div>
+                                    <div class="mask">
+                                        <div class="info">Chi Tiết</div>
+                                    </div>
+                                </div>
+                                <div class="price">@TienTe.VND(sp.GiaBan)</div>
+                            </div>
+                        </div>
+                        <div class="clear"></div>
+                    </a>
+                </div>
+            </div>
+        }
+    </div>
+</div>
