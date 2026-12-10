@@ -7,20 +7,48 @@ Website thương mại điện tử bán trà sữa trực tuyến, built với 
 ## Máy cần cài gì
 
 - **Visual Studio 2019 trở lên** (kèm workload ASP.NET and web development, .NET Framework 4.8) - Tải tại: https://visualstudio.microsoft.com/downloads/
-- **SQL Server** - Dùng SQL Server Express là đủ (kèm SSMS để chạy file SQL)
+- **SQL Server Express** - Giữ tên instance mặc định `SQLEXPRESS` - Tải tại: https://www.microsoft.com/sql-server/sql-server-downloads
+- **SSMS** (SQL Server Management Studio) - Để mở và chạy file SQL khi cần
+
+Trên **Mac** chỉ cần **Docker Desktop** - Tải tại: https://www.docker.com/products/docker-desktop/
 
 ---
 
 ## Cách chạy (Click chạy ngay)
 
-Trong thư mục dự án, có 2 file script:
+Trong thư mục dự án, có 3 file script:
 
 | File | Dùng khi |
 |------|----------|
-| `Chay-Du-An.bat` | Máy đã từng chạy, có database rồi |
-| `Chay-Day-Du-Chu.bat` | Máy mới, lần đầu chạy |
+| `Chay-Du-An.bat` | Windows, máy đã từng chạy, có database rồi |
+| `Chay-Day-Du-Chu.bat` | Windows, máy mới, lần đầu chạy |
+| `Chay-Tren-Mac.command` | Mac, cả lần đầu và những lần sau |
 
 Nhấn đúp vào file phù hợp → xong.
+
+### Chi tiết khi chạy trên Windows
+1. Cài đủ phần mềm ở mục trên, rồi clone dự án:
+   ```bash
+   git clone https://github.com/harvin99/ASPNET-DK25TTC5-TRANVANHUNG-BANTRASUA.git
+   ```
+2. **Lần đầu:** nhấn đúp `Chay-Day-Du-Chu.bat` (cần có mạng). Script tạo CSDL, tải gói NuGet, build, rồi mở http://localhost:64335.
+3. **Những lần sau:** nhấn đúp `Chay-Du-An.bat`, dữ liệu được giữ nguyên.
+4. **Tắt website:** đóng cửa sổ "IIS Express - Web Tra Sua".
+
+> ⚠️ Mỗi lần chạy `Chay-Day-Du-Chu.bat`, CSDL `QuanLiTraSua` bị **xoá và tạo lại**, mất các dữ liệu đã nhập.
+
+Hai file `.bat` dùng SQL Server `.\SQLEXPRESS`. Nếu máy dùng instance khác hoặc script báo lỗi, làm theo mục "Cách chạy bằng tay" bên dưới.
+
+### Chi tiết khi chạy trên Mac
+```bash
+git clone https://github.com/harvin99/ASPNET-DK25TTC5-TRANVANHUNG-BANTRASUA.git
+cd ASPNET-DK25TTC5-TRANVANHUNG-BANTRASUA
+./Chay-Tren-Mac.command      # hoặc nhấn đúp file này trong Finder
+```
+- Script tự mở Docker, build website (Mono), tạo CSDL (SQL Server 2022) rồi mở http://localhost:64335. Không cần sửa `Web.config`.
+- Lần đầu cần mạng và khoảng 5 GB trống; những lần sau dùng lại bản đã tải, dữ liệu được giữ nguyên.
+- Tạo lại CSDL từ đầu (**xoá mọi dữ liệu đã nhập**): `docker compose -f docker/docker-compose.yml down -v` rồi chạy lại script.
+- Nếu tải file ZIP thay vì `git clone`, macOS có thể chặn nhấn đúp. Khi đó mở Terminal tại thư mục dự án và chạy `bash Chay-Tren-Mac.command`.
 
 ---
 ## Cách chạy bằng tay (Visual Studio)
@@ -57,6 +85,20 @@ Truy cập: **http://localhost:64335**
 
 ---
 
+## Lỗi thường gặp
+
+| Hệ điều hành | Lỗi | Cách xử lý |
+|---|---|---|
+| Windows | Không tạo được database | Mở `services.msc`, kiểm tra **SQL Server (SQLEXPRESS)** đang chạy; hoặc mở `QuanLiTraSua.sql` bằng SSMS và nhấn F5 |
+| Windows | Website báo lỗi kết nối SQL Server | Sửa `Data Source` ở cả 3 chuỗi kết nối trong `src/WebTraSua/Web.config` |
+| Windows | Không tìm thấy MSBuild hoặc IIS Express | Mở Visual Studio Installer, cài workload **ASP.NET and web development** |
+| Windows | Build lỗi vì thiếu .NET Framework 4.8 | Cài **.NET Framework 4.8 targeting pack** trong Visual Studio Installer |
+| Windows | Không tải được NuGet | Kiểm tra mạng, hoặc mở solution và chọn **Restore NuGet Packages** |
+| Mac | Docker không phản hồi | Quit Docker Desktop, mở lại, rồi chạy lại script |
+| Cả hai | Cổng 64335 đang được dùng | Tắt bản website đang chạy trước đó |
+
+---
+
 ## Tài khoản đăng nhập
 
 | Vai trò | Tài khoản | Mật khẩu |
@@ -72,6 +114,8 @@ Truy cập: **http://localhost:64335**
 ASPNET-DK25TTC5-TRANVANHUNG-BANTRASUA/
 ├── Chay-Du-An.bat        # Script chạy nhanh
 ├── Chay-Day-Du-Chu.bat   # Script cài đặt + chạy
+├── Chay-Tren-Mac.command # Script chạy trên Mac
+├── docker/               # Cấu hình Docker cho bản chạy trên Mac
 ├── progress-report/      # Báo cáo tiến độ
 ├── src/WebTraSua/
 │   ├── Controllers/      # Xử lý logic
@@ -301,7 +345,7 @@ File `QuanLiTraSua.sql` đã tạo sẵn:
   - Mật khẩu: `admin123`
 - **1 tài khoản khách hàng demo**: `khachhang` / `123456`
 - **5 thể loại** (Trà sữa, Trà trái cây, Cà phê, Đá xay, Topping) và **3 phân loại** (Bán chạy, Món mới, Khuyến mãi)
-- **15 sản phẩm mẫu** kèm hình ảnh có sẵn trong `src/WebTraSua/images`
+- **18 sản phẩm mẫu** kèm hình ảnh có sẵn trong `src/WebTraSua/images`
 - **4 đơn hàng mẫu** để xem trang đơn hàng và thống kê
 - **Cấu hình cửa hàng** (logo, số điện thoại)
 

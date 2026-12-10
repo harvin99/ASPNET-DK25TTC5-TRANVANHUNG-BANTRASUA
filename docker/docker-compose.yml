@@ -1,0 +1,52 @@
+# Dùng bởi Chay-Tren-Mac.command. Mật khẩu sa chỉ dùng trên máy cá nhân, SQL Server không mở cổng ra ngoài.
+name: webtrasua
+
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    platform: linux/amd64
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Express
+      MSSQL_SA_PASSWORD: TraMay_Local_2026
+      TZ: Asia/Ho_Chi_Minh
+    volumes:
+      - dulieu:/var/opt/mssql
+    healthcheck:
+      test: ["CMD", "/opt/mssql-tools18/bin/sqlcmd", "-C", "-S", "localhost", "-U", "sa", "-P", "TraMay_Local_2026", "-b", "-Q", "SELECT 1"]
+      interval: 5s
+      timeout: 10s
+      retries: 60
+
+  # Tạo CSDL ở lần chạy đầu; những lần sau giữ nguyên dữ liệu
+  tao-csdl:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    platform: linux/amd64
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ../QuanLiTraSua.sql:/QuanLiTraSua.sql:ro
+      - ./tao-csdl.sh:/tao-csdl.sh:ro
+    environment:
+      SQLCMDPASSWORD: TraMay_Local_2026
+    entrypoint: ["/bin/bash", "/tao-csdl.sh"]
+
+  web:
+    build:
+      context: ../src
+      dockerfile: ../docker/Dockerfile
+    image: webtrasua-web
+    depends_on:
+      tao-csdl:
+        condition: service_completed_successfully
+    environment:
+      TZ: Asia/Ho_Chi_Minh
+    ports:
+      - "127.0.0.1:64335:64335"
+    volumes:
+      # Ảnh tải lên từ trang quản trị được lưu vào dự án, giống khi chạy trên Windows
+      - ../src/WebTraSua/images:/site/images
+
+volumes:
+  dulieu:

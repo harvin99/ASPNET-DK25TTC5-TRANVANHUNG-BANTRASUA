@@ -255,6 +255,9 @@
     <Content Include="images\2c.png" />
     <Content Include="images\2d.png" />
     <Content Include="images\2f.png" />
+    <Content Include="images\pudding-trung.png" />
+    <Content Include="images\thach-trai-cay.png" />
+    <Content Include="images\tran-chau-den.png" />
     <Content Include="images\3a.png" />
     <Content Include="images\3b.png" />
     <Content Include="images\3c.png" />

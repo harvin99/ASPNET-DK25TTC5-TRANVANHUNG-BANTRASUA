@@ -203,7 +203,10 @@ INSERT INTO dbo.ChiTietSanPham (NgayCapNhat, TenSP, NguyenLieu, GiaBan, MoTa, An
 (GETDATE(), N'Trà dâu',                     N'Trà, dâu',            38000, N'Trà dâu chua ngọt, hương thơm quyến rũ.', '2c.png', 85, 2, 3),
 (GETDATE(), N'Trà cam',                     N'Trà, cam',            38000, N'Trà cam tươi mát, bổ sung vitamin C.', '2d.png', 85, 2, 2),
 (GETDATE(), N'Trà chanh mật ong',           N'Trà, chanh, mật ong', 35000, N'Trà chanh mật ong thanh mát, dễ uống.', '2e.png', 90, 2, 1),
-(GETDATE(), N'Hồng trà đác',                N'Hồng trà, hạt đác',   36000, N'Hồng trà thanh mát cùng hạt đác giòn ngọt.', '2f.png', 90, 2, 3);
+(GETDATE(), N'Hồng trà đác',                N'Hồng trà, hạt đác',   36000, N'Hồng trà thanh mát cùng hạt đác giòn ngọt.', '2f.png', 90, 2, 3),
+(GETDATE(), N'Trân châu đen',               N'Bột năng, đường đen', 10000, N'Phần trân châu đen dẻo dai, thêm vào món nào cũng hợp.', 'tran-chau-den.png', 100, 5, 1),
+(GETDATE(), N'Pudding trứng',               N'Trứng, sữa, caramel', 12000, N'Pudding trứng mềm mịn, béo nhẹ, phủ caramel.', 'pudding-trung.png', 60, 5, 2),
+(GETDATE(), N'Thạch trái cây',              N'Thạch, nước trái cây', 10000, N'Thạch trái cây nhiều màu, giòn mát, ngọt nhẹ.', 'thach-trai-cay.png', 80, 5, 3);
 GO
 
 -- Khách hàng mẫu: khachhang / 123456 (mật khẩu đã băm, thông tin không phải dữ liệu cá nhân thật)

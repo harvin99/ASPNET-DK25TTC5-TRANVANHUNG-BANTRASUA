@@ -3,6 +3,8 @@
 @{
     ViewBag.Title = "Giỏ Hàng";
     Layout = "~/Views/Shared/_LayoutUser.cshtml";
+    // Mỗi món là một form: tạo token một lần để mọi form khớp với cùng một cookie
+    var token = Html.AntiForgeryToken();
 }
 <style type="text/css">
     #DatHang a {
@@ -37,7 +39,7 @@
             @using (Html.BeginForm("CapNhatGioHang", "GioHang", new { @iMaSP = item.MaSP }))
             {
                 <td style="border:solid">
-                    @Html.AntiForgeryToken()
+                    @token
                     <input type="number" min="1" max="50" required name="txtSlMua" value="@item.iSlMua" style="height:40px;width:60px;font-size:40px" />
                     <input type="submit" value="Lưu" style="font-size:20px">
                 </td>

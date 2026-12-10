@@ -1,0 +1,6 @@
+**/bin
+**/obj
+**/packages
+**/.vs
+**/.DS_Store
+**/.claude-flow
